@@ -81,7 +81,6 @@ class FireTvClient:
                 device.connect(
                     rsa_keys=[signer],
                     auth_timeout_s=20,
-                    banner_timeout_s=20,
                 ),
                 timeout=35,
             )
