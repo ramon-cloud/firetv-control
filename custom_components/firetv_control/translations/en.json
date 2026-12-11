@@ -1,0 +1,42 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Fire TV",
+        "description": "Enable ADB debugging on the Fire TV first (Settings → My Fire TV → Developer Options → ADB debugging). The TV shows a confirmation dialog on the first connection.",
+        "data": {
+          "host": "IP address",
+          "port": "ADB port",
+          "name": "Name",
+          "adbkey": "Path to ADB key"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authorise Fire TV",
+        "description": "Confirm the ADB dialog on the Fire TV and continue."
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the Fire TV. Check the IP address and ADB debugging.",
+      "auth": "ADB key not authorised. Confirm the dialog on the TV.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This Fire TV is already configured.",
+      "reauth_successful": "Re-authorisation successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Fire TV options",
+        "description": "Apps and channels, one per line as `Name=package` or `Name=package|https://link`. Lines starting with # are comments.",
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "apps": "Apps",
+          "channels": "Channels"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,143 @@
+send_key:
+  name: Taste senden
+  description: Sendet einen Tastendruck an den Fire TV.
+  fields:
+    entity_id:
+      name: Entität
+      description: Beliebige Entität dieser Fire-TV-Instanz.
+      required: false
+      selector:
+        entity:
+          domain:
+            - media_player
+            - remote
+    key:
+      name: Taste
+      example: home
+      required: true
+      selector:
+        text:
+
+launch_app:
+  name: App starten
+  description: Startet eine App über ihren Paketnamen.
+  fields:
+    entity_id:
+      name: Entität
+      required: false
+      selector:
+        entity:
+          domain:
+            - media_player
+    package:
+      name: Paketname
+      example: com.netflix.ninja
+      required: true
+      selector:
+        text:
+    activity:
+      name: Activity
+      description: Optional, z. B. .MainActivity
+      required: false
+      selector:
+        text:
+
+launch_uri:
+  name: URI öffnen
+  description: Öffnet einen Deep-Link auf dem Fire TV.
+  fields:
+    entity_id:
+      name: Entität
+      required: false
+      selector:
+        entity:
+          domain:
+            - media_player
+    uri:
+      name: URI
+      example: https://www.zdf.de/live-tv
+      required: true
+      selector:
+        text:
+
+select_channel:
+  name: Sender wählen
+  description: Startet einen Eintrag aus der konfigurierten Senderliste.
+  fields:
+    entity_id:
+      name: Entität
+      required: false
+      selector:
+        entity:
+          domain:
+            - media_player
+    channel:
+      name: Sender
+      example: ZDF
+      required: true
+      selector:
+        text:
+
+set_auto_off:
+  name: Automatisches Ausschalten setzen
+  description: Setzt Standby- und Bildschirm-Timeout in Minuten (0 = nie).
+  fields:
+    entity_id:
+      name: Entität
+      required: false
+      selector:
+        entity:
+          domain:
+            - media_player
+    minutes:
+      name: Minuten
+      example: 0
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 1440
+          step: 5
+          unit_of_measurement: min
+
+screenshot:
+  name: Screenshot
+  description: Speichert einen Screenshot unter /config/www/firetv (bei DRM-Inhalten schwarz).
+  fields:
+    entity_id:
+      name: Entität
+      required: false
+      selector:
+        entity:
+          domain:
+            - media_player
+    path:
+      name: Pfad
+      description: Optionaler Zielpfad.
+      required: false
+      selector:
+        text:
+    return_base64:
+      name: Base64 zurückgeben
+      required: false
+      default: false
+      selector:
+        boolean:
+
+shell:
+  name: Shell-Befehl
+  description: Führt einen ADB-Shell-Befehl aus und gibt die Ausgabe zurück.
+  fields:
+    entity_id:
+      name: Entität
+      required: false
+      selector:
+        entity:
+          domain:
+            - media_player
+    command:
+      name: Befehl
+      example: getprop ro.product.model
+      required: true
+      selector:
+        text:

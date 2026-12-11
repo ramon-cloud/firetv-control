@@ -1,0 +1,16 @@
+{
+  "domain": "firetv_control",
+  "name": "Fire TV Control",
+  "codeowners": ["@ramon"],
+  "config_flow": true,
+  "documentation": "https://gitlab.ramon-pfeiffer.de/ramon/firetv-control",
+  "issue_tracker": "https://gitlab.ramon-pfeiffer.de/ramon/firetv-control/-/issues",
+  "iot_class": "local_polling",
+  "requirements": [
+    "adb-shell==0.4.4",
+    "aiofiles>=23.2.1",
+    "async_timeout>=4.0.0"
+  ],
+  "version": "0.1.0",
+  "integration_type": "device"
+}

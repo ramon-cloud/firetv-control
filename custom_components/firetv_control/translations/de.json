@@ -1,0 +1,42 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Fire TV einrichten",
+        "description": "ADB-Debugging am Fire TV vorher aktivieren (Einstellungen → My Fire TV → Entwickleroptionen → ADB-Debugging). Beim ersten Verbinden erscheint am TV ein Bestätigungsdialog.",
+        "data": {
+          "host": "IP-Adresse",
+          "port": "ADB-Port",
+          "name": "Name",
+          "adbkey": "Pfad zum ADB-Key"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Fire TV erneut autorisieren",
+        "description": "Bitte die ADB-Freigabe am Fire TV bestätigen und fortfahren."
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zum Fire TV fehlgeschlagen. IP-Adresse und ADB-Debugging prüfen.",
+      "auth": "ADB-Key nicht autorisiert. Bitte den Dialog am Fire TV bestätigen.",
+      "unknown": "Unerwarteter Fehler."
+    },
+    "abort": {
+      "already_configured": "Dieser Fire TV ist bereits eingerichtet.",
+      "reauth_successful": "Erneute Autorisierung erfolgreich."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Fire TV Optionen",
+        "description": "Apps und Sender je Zeile als `Name=package` oder `Name=package|https://link`. Mit # beginnende Zeilen sind Kommentare.",
+        "data": {
+          "scan_interval": "Aktualisierungsintervall (Sekunden)",
+          "apps": "Apps",
+          "channels": "Sender"
+        }
+      }
+    }
+  }
+}
