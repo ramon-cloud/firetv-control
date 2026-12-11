@@ -34,7 +34,6 @@ class FireTvRemote(FireTvEntity, RemoteEntity):
 
     _attr_name = "Fernbedienung"
     _attr_icon = "mdi:remote-tv"
-    _attr_supported_features = 0
 
     def __init__(
         self, coordinator: FireTvCoordinator, entry: ConfigEntry
