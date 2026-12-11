@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Final
 
 DOMAIN: Final = "firetv_control"
-VERSION: Final = "0.1.3"
+VERSION: Final = "0.1.4"
 
 PLATFORMS: Final = [
     "media_player",
