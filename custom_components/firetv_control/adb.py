@@ -168,13 +168,17 @@ class FireTvClient:
         return (await self.shell("getprop ro.product.model")).strip()
 
     async def screenshot(self) -> bytes:
-        """Return a PNG screenshot (black for DRM content)."""
+        """Return a PNG screenshot (fails while DRM content is playing)."""
         async with self._lock:
             device = await self._get_device()
             data = await asyncio.wait_for(
-                device.shell("screencap -p", decode=False), 40
+                device.exec_out("screencap -p", decode=False), 40
             )
-        return data if isinstance(data, bytes) else bytes(data)
+        if not data:
+            raise FireTvError(
+                "Screenshot leer - vermutlich DRM-Inhalt (Netflix/Prime) aktiv"
+            )
+        return bytes(data)
 
     # ----------------------------------------------------------------- status
     async def get_status(self) -> dict[str, Any]:
