@@ -71,8 +71,11 @@ class FireTvClient:
     # ------------------------------------------------------------- transport
     async def connect(self) -> None:
         """Open the ADB connection."""
-        self.ensure_key()
-        signer = PythonRSASigner.FromRSAKeyPath(self.key_path)
+        loop = asyncio.get_running_loop()
+        await loop.run_in_executor(None, self.ensure_key)
+        signer = await loop.run_in_executor(
+            None, PythonRSASigner.FromRSAKeyPath, self.key_path
+        )
         device = AdbDeviceTcpAsync(
             self.host, self.port, default_transport_timeout_s=10
         )
