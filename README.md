@@ -35,8 +35,11 @@ Home-Assistant-Integration zur Steuerung von Amazon Fire TV Geräten über ADB
    Kategorie **Integration**.
 3. Integration suchen, installieren, Home Assistant neu starten.
 
-> Hinweis: HACS/der Marketplace validiert offiziell nur GitHub-Repositories.
-> Lehnt deine HACS-Version die GitLab-URL ab, nutze Variante B oder C.
+> Hinweis: HACS und der neue Marketplace (HA 2026.12) validieren nur
+> GitHub-Repositories. Deshalb liegt ein Spiegel unter
+> **https://github.com/ramon-cloud/firetv-control** (mit Releases v0.1.1–v0.1.3).
+> Dort als benutzerdefiniertes Repository eintragen, wenn die GitLab-URL
+> abgelehnt wird – oder Variante B/C nutzen.
 
 ### Variante B – manuell
 
