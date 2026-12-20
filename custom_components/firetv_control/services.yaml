@@ -141,3 +141,15 @@ shell:
       required: true
       selector:
         text:
+
+restore_developer_mode:
+  name: Entwicklermodus wiederherstellen
+  description: Schaltet ADB-Debugging und die Entwickleroptionen wieder ein (z. B. nach einem Neustart des Fire TV).
+  fields:
+    entity_id:
+      name: Entität
+      required: false
+      selector:
+        entity:
+          domain:
+            - media_player

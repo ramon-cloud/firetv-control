@@ -34,7 +34,8 @@
         "data": {
           "scan_interval": "Aktualisierungsintervall (Sekunden)",
           "apps": "Apps",
-          "channels": "Sender"
+          "channels": "Sender",
+          "dev_mode_guard": "Entwicklermodus nach Neustart automatisch wieder einschalten"
         }
       }
     }

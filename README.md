@@ -13,9 +13,12 @@ Home-Assistant-Integration zur Steuerung von Amazon Fire TV Geräten über ADB
 - **Timeouts** als Zahlen: Standby und Bildschirm-Aus in Minuten (0 = nie)
 - **Start-App** und **Sender** als Auswahl-Entitäten
 - **Sensoren**: aktuelle App, Wiedergabe, Zustand, Modell
-- **Buttons**: Startseite, Bildschirmschoner, Screenshot
+- **Entwicklermodus sichern** als Schalter: schaltet ADB-Debugging und die
+  Entwickleroptionen nach jedem Neustart des Fire TV automatisch wieder ein
+- **Buttons**: Startseite, Bildschirmschoner, Screenshot, Entwicklermodus wiederherstellen
+- **Sensoren** zusätzlich: Entwicklermodus (An/Aus)
 - **Services**: `send_key`, `launch_app`, `launch_uri`, `select_channel`,
-  `set_auto_off`, `screenshot`, `shell`
+  `set_auto_off`, `screenshot`, `shell`, `restore_developer_mode`
 - **Update-Entität** über GitLab-Releases
 
 ## Voraussetzungen
@@ -152,7 +155,36 @@ data:
 | `button.fire_tv_wz_startseite` | Button |
 | `button.fire_tv_wz_bildschirmschoner` | Button |
 | `button.fire_tv_wz_screenshot` | Button |
+| `button.fire_tv_wz_entwicklermodus_wiederherstellen` | Button |
+| `switch.fire_tv_wz_entwicklermodus_sichern` | Schalter |
+| `sensor.fire_tv_wz_entwicklermodus` | Sensor |
 | `update.fire_tv_wz_integration` | Update |
+
+## Entwicklermodus nach Neustart sichern
+
+Fire OS schaltet das **ADB-Debugging** (`global adb_enabled`) bei jedem Neustart
+aus; die Entwickleroptionen im Menü bleiben sichtbar. Der Schalter
+**Entwicklermodus sichern** (Option „Entwicklermodus nach Neustart automatisch
+wieder einschalten", Standard an) überwacht den Boot-Zähler und stellt nach
+einem Neustart folgendes wieder her:
+
+- `settings put global adb_enabled 1`
+- `settings put global development_settings_enabled 1`
+- `settings put global adb_wifi_enabled 1`
+- `setprop persist.sys.adb.enable y`
+
+Grenze: Das klappt, solange ADB nach dem Start erreichbar ist (die
+Fire-TV-Einstellung „ADB-Debugging" ist beim Booten meist kurz aktiv bzw. der
+Key bleibt autorisiert). Ist ADB nach einem Neustart komplett aus, einmal die
+TV-Einstellungen öffnen oder den Button **Entwicklermodus wiederherstellen**
+drücken, sobald die Verbindung steht.
+
+```yaml
+action: firetv_control.restore_developer_mode
+target:
+  entity_id: switch.fire_tv_wz_entwicklermodus_sichern
+# Ergebnis: enabled (true/false), settings, props
+```
 
 ## Hinweise & Grenzen
 

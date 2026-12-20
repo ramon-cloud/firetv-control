@@ -32,6 +32,7 @@ SERVICE_SELECT_CHANNEL = "select_channel"
 SERVICE_SET_AUTO_OFF = "set_auto_off"
 SERVICE_SCREENSHOT = "screenshot"
 SERVICE_SHELL = "shell"
+SERVICE_RESTORE_DEVELOPER_MODE = "restore_developer_mode"
 
 ATTR_ENTITY_ID = "entity_id"
 
@@ -169,6 +170,16 @@ async def async_setup_services(hass: HomeAssistant) -> None:
             return {"output": None, "error": str(err)}
         return {"output": output}
 
+    async def _restore_developer_mode(call: ServiceCall) -> ServiceResponse:
+        resolved = _resolve(hass, call)
+        if not resolved:
+            return {"enabled": None}
+        client, _ = resolved
+        try:
+            return await client.restore_developer_mode()
+        except FireTvError as err:
+            return {"enabled": None, "error": str(err)}
+
     hass.services.async_register(
         DOMAIN,
         SERVICE_SEND_KEY,
@@ -225,6 +236,13 @@ async def async_setup_services(hass: HomeAssistant) -> None:
         SERVICE_SHELL,
         _shell,
         schema=vol.Schema({**SCHEMA_TARGET, vol.Required("command"): str}),
+        supports_response=SupportsResponse.OPTIONAL,
+    )
+    hass.services.async_register(
+        DOMAIN,
+        SERVICE_RESTORE_DEVELOPER_MODE,
+        _restore_developer_mode,
+        schema=vol.Schema(SCHEMA_TARGET),
         supports_response=SupportsResponse.OPTIONAL,
     )
 

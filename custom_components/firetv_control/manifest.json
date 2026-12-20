@@ -1,7 +1,9 @@
 {
   "domain": "firetv_control",
   "name": "Fire TV Control",
-  "codeowners": ["@ramon"],
+  "codeowners": [
+    "@ramon"
+  ],
   "config_flow": true,
   "documentation": "https://gitlab.ramon-pfeiffer.de/ramon/firetv-control",
   "issue_tracker": "https://gitlab.ramon-pfeiffer.de/ramon/firetv-control/-/issues",
@@ -11,6 +13,6 @@
     "aiofiles>=23.2.1",
     "async_timeout>=4.0.0"
   ],
-  "version": "0.1.4",
+  "version": "0.2.0",
   "integration_type": "device"
 }

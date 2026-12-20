@@ -20,6 +20,7 @@ from .const import (
     CONF_ADBKEY,
     CONF_APPS,
     CONF_CHANNELS,
+    CONF_DEV_MODE_GUARD,
     CONF_HOST,
     CONF_NAME,
     CONF_PORT,
@@ -27,6 +28,7 @@ from .const import (
     DEFAULT_ADBKEY,
     DEFAULT_APPS,
     DEFAULT_CHANNELS,
+    DEFAULT_DEV_MODE_GUARD,
     DEFAULT_PORT,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
@@ -172,6 +174,12 @@ class FireTvOptionsFlow(OptionsFlow):
                     CONF_CHANNELS,
                     default=options.get(CONF_CHANNELS, _channels_text()),
                 ): str,
+                vol.Optional(
+                    CONF_DEV_MODE_GUARD,
+                    default=options.get(
+                        CONF_DEV_MODE_GUARD, DEFAULT_DEV_MODE_GUARD
+                    ),
+                ): bool,
             }
         )
         return self.async_show_form(step_id="init", data_schema=schema)

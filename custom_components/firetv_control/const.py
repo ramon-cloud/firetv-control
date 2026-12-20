@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Final
 
 DOMAIN: Final = "firetv_control"
-VERSION: Final = "0.1.4"
+VERSION: Final = "0.2.0"
 
 PLATFORMS: Final = [
     "media_player",
@@ -25,11 +25,15 @@ CONF_ADBKEY: Final = "adbkey"
 CONF_SCAN_INTERVAL: Final = "scan_interval"
 CONF_APPS: Final = "apps"
 CONF_CHANNELS: Final = "channels"
+CONF_DEV_MODE_GUARD: Final = "dev_mode_guard"
 
 DEFAULT_PORT: Final = 5555
 DEFAULT_SCAN_INTERVAL: Final = 30
 DEFAULT_ADBKEY: Final = "/config/firetv_control/adbkey"
 DEFAULT_AUTO_OFF_MINUTES: Final = 15
+DEFAULT_DEV_MODE_GUARD: Final = True
+
+DEV_MODE_PROPS: Final = ("sys.usb.config", "sys.usb.state", "persist.sys.adb.enable")
 
 # Android uses Integer.MAX_VALUE for "never"
 NEVER: Final = 2147483647

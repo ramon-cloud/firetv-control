@@ -47,6 +47,11 @@ async def async_setup_entry(
         await hass.async_add_executor_job(_write_file, path, data)
         _LOGGER.info("Screenshot saved to %s", path)
 
+    async def _restore_dev_mode() -> None:
+        await coordinator.client.restore_developer_mode()
+        _LOGGER.info("Developer mode restored on Fire TV")
+        await coordinator.async_request_refresh()
+
     async_add_entities(
         [
             FireTvButton(
@@ -72,6 +77,14 @@ async def async_setup_entry(
                 "button_screenshot",
                 "mdi:camera",
                 _screenshot,
+            ),
+            FireTvButton(
+                coordinator,
+                entry,
+                "Entwicklermodus wiederherstellen",
+                "button_restore_dev_mode",
+                "mdi:bug-check",
+                _restore_dev_mode,
             ),
         ]
     )

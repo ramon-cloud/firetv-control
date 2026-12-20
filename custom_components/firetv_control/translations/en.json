@@ -34,7 +34,8 @@
         "data": {
           "scan_interval": "Polling interval (seconds)",
           "apps": "Apps",
-          "channels": "Channels"
+          "channels": "Channels",
+          "dev_mode_guard": "Re-enable developer mode after a restart"
         }
       }
     }

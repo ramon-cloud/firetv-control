@@ -25,7 +25,18 @@ STATUS_COMMAND = (
     "dumpsys power | grep -m1 mWakefulness=; echo '@@SEP@@'; "
     "settings get system screen_off_timeout; "
     "settings get secure sleep_timeout; "
-    "settings get secure screensaver_enabled"
+    "settings get secure screensaver_enabled; "
+    "echo '@@SEP@@'; "
+    "getprop sys.boot_completed; echo '@@SEP@@'; "
+    "getprop sys.usb.config; getprop sys.usb.state; "
+    "getprop persist.sys.adb.enable; echo '@@SEP@@'; "
+    "settings get global development_settings_enabled"
+)
+
+DEVELOPER_MODE_SETTINGS = (
+    ("global", "adb_enabled", "1"),
+    ("global", "development_settings_enabled", "1"),
+    ("global", "adb_wifi_enabled", "1"),
 )
 
 
@@ -167,6 +178,56 @@ class FireTvClient:
     async def get_model(self) -> str:
         return (await self.shell("getprop ro.product.model")).strip()
 
+    async def get_developer_status(self) -> dict[str, Any]:
+        """Read boot state and the ADB / developer mode settings."""
+        raw = await self.shell(
+            "getprop sys.boot_completed; echo '@@SEP@@'; "
+            "getprop sys.usb.config; "
+            "getprop sys.usb.state; "
+            "getprop persist.sys.adb.enable; echo '@@SEP@@'; "
+            "settings get global adb_enabled; "
+            "settings get global development_settings_enabled; "
+            "settings get global adb_wifi_enabled"
+        )
+        parts = raw.split("@@SEP@@")
+        boot_raw = parts[0].strip().splitlines() if len(parts) > 0 else []
+        prop_lines = parts[1].strip().splitlines() if len(parts) > 1 else []
+        setting_lines = parts[2].strip().splitlines() if len(parts) > 2 else []
+
+        def _value(lines: list[str], index: int) -> str | None:
+            if len(lines) <= index:
+                return None
+            value = lines[index].strip()
+            return None if value in ("", "null") else value
+
+        boot = _value(boot_raw, 0)
+        props = {
+            "sys.usb.config": _value(prop_lines, 0),
+            "sys.usb.state": _value(prop_lines, 1),
+            "persist.sys.adb.enable": _value(prop_lines, 2),
+        }
+        settings = {
+            "adb_enabled": _value(setting_lines, 0),
+            "development_settings_enabled": _value(setting_lines, 1),
+            "adb_wifi_enabled": _value(setting_lines, 2),
+        }
+        return {
+            "boot_completed": boot == "1",
+            "props": props,
+            "settings": settings,
+            "enabled": _dev_mode_active(props, settings),
+        }
+
+    async def restore_developer_mode(self) -> dict[str, Any]:
+        """Re-enable ADB debugging and the developer settings."""
+        commands = [
+            f"settings put {namespace} {key} {value}"
+            for namespace, key, value in DEVELOPER_MODE_SETTINGS
+        ]
+        commands.append("setprop persist.sys.adb.enable y")
+        await self.shell("; ".join(commands))
+        return await self.get_developer_status()
+
     async def screenshot(self) -> bytes:
         """Return a PNG screenshot (fails while DRM content is playing)."""
         async with self._lock:
@@ -199,6 +260,24 @@ class FireTvClient:
         sleep = _to_int(values[1] if len(values) > 1 else None)
         screensaver = values[2] if len(values) > 2 else "1"
 
+        dev_parts = parts[4].split("@@SEP@@") if len(parts) > 4 else []
+        boot = dev_parts[0].strip() if len(dev_parts) > 0 else ""
+        prop_lines = dev_parts[1].strip().splitlines() if len(dev_parts) > 1 else []
+        dev_setting = dev_parts[2].strip() if len(dev_parts) > 2 else ""
+        dev_props = {
+            "sys.usb.config": prop_lines[0].strip() if len(prop_lines) > 0 else None,
+            "sys.usb.state": prop_lines[1].strip() if len(prop_lines) > 1 else None,
+            "persist.sys.adb.enable": (
+                prop_lines[2].strip() if len(prop_lines) > 2 else None
+            ),
+        }
+        dev_settings = {
+            "adb_enabled": "1",
+            "development_settings_enabled": (
+                None if dev_setting in ("", "null") else dev_setting
+            ),
+        }
+
         wakefulness = wake_match.group(1) if wake_match else "Unknown"
         return {
             "app_package": app_match.group(1) if app_match else None,
@@ -208,7 +287,24 @@ class FireTvClient:
             "screen_off_timeout": screen_off,
             "sleep_timeout": sleep,
             "screensaver_enabled": screensaver == "1",
+            "boot_completed": boot == "1",
+            "dev_props": dev_props,
+            "dev_settings": dev_settings,
+            "dev_mode_enabled": _dev_mode_active(dev_props, dev_settings),
         }
+
+
+def _dev_mode_active(
+    props: dict[str, Any], settings: dict[str, Any]
+) -> bool:
+    """True when ADB debugging is active (or would return after a reboot)."""
+    if settings.get("adb_enabled") == "1":
+        return True
+    usb = str(props.get("sys.usb.config") or props.get("sys.usb.state") or "")
+    if "adb" in usb:
+        return True
+    return props.get("persist.sys.adb.enable") == "y"
+
 
 
 def _to_int(value: str | None) -> int | None:

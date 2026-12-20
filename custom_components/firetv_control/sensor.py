@@ -70,8 +70,23 @@ async def async_setup_entry(
                 "mdi:information-outline",
                 lambda c: c.model,
             ),
+            FireTvSensor(
+                coordinator,
+                entry,
+                "Entwicklermodus",
+                "developer_mode",
+                "mdi:bug-outline",
+                lambda c: _dev_mode_label(c),
+            ),
         ]
     )
+
+
+def _dev_mode_label(coordinator: FireTvCoordinator) -> str | None:
+    data = coordinator.data
+    if not data:
+        return None
+    return "An" if data.get("dev_mode_enabled") else "Aus"
 
 
 def _app_name(coordinator: FireTvCoordinator) -> str | None:
